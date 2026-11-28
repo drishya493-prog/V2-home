@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adaptive Home | Smart Living</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app-container">
+    <aside class="sidebar">
+      <h2>Adaptive<span>Home.</span></h2>
+      <p>SMART LIVING SYSTEM</p>
+
+      <nav>
+        <button data-page="overview">Overview</button>
+        <button data-page="members">Household Members</button>
+        <button data-page="schedules">Daily Schedules</button>
+        <button data-page="routines">Automation Routines</button>
+        <button data-page="recommendations">AI Recommendations</button>
+      </nav>
+    </aside>
+
+    <main class="main-content">
+      <header>
+        <p>YOUR SMART HOME</p>
+        <h1 id="pageTitle">Overview</h1>
+        <p id="breadcrumb">Manage your home intelligently</p>
+      </header>
+
+      <section id="overview" class="page active">
+        <h2>Welcome to Adaptive Home</h2>
+        <p>A smarter way to coordinate everyday activities and home automation.</p>
+
+        <div class="stats">
+          <div class="card"><h3>Members</h3><strong id="memberCount">0</strong></div>
+          <div class="card"><h3>Activities</h3><strong id="activityCount">0</strong></div>
+          <div class="card"><h3>Routines</h3><strong id="routineCount">0</strong></div>
+          <div class="card"><h3>Conflicts</h3><strong id="conflictCount">0</strong></div>
+        </div>
+
+        <h2>Today's Activities</h2>
+        <div id="dashboardActivities"></div>
+
+        <h2>Automation Routines</h2>
+        <div id="dashboardRoutines"></div>
+      </section>
+
+      <section id="members" class="page">
+        <h2>Household Members</h2>
+        <form id="memberForm">
+          <input id="memberName" placeholder="Member name" required>
+          <input id="memberRoom" placeholder="Preferred room" required>
+          <input id="memberPreference" placeholder="Preferences">
+          <button type="submit">Add Member</button>
+        </form>
+        <div id="memberList"></div>
+      </section>
+
+      <section id="schedules" class="page">
+        <h2>Daily Activities</h2>
+        <form id="activityForm">
+          <select id="activityMember" required>
+            <option value="">Select member</option>
+          </select>
+          <input id="activityName" placeholder="Activity (e.g. Studying)" required>
+          <input id="activityRoom" placeholder="Room (e.g. Living Room)" required>
+          <label>Start time</label>
+          <input id="activityStart" type="time" required>
+          <label>End time</label>
+          <input id="activityEnd" type="time" required>
+          <button type="submit">Add Activity</button>
+        </form>
+        <div id="activityList"></div>
+      </section>
+
+      <section id="routines" class="page">
+        <h2>Smart Automation Routines</h2>
+        <form id="routineForm">
+          <input id="device" placeholder="Device (e.g. Living room lights)" required>
+          <input id="routineRoom" placeholder="Room" required>
+          <input id="routineAction" placeholder="Action (e.g. Dim lights)" required>
+          <label>Scheduled time</label>
+          <input id="routineTime" type="time" required>
+          <button type="submit">Add Routine</button>
+        </form>
+        <div id="routineList"></div>
+      </section>
+
+      <section id="recommendations" class="page">
+        <h2>AI-assisted Recommendations</h2>
+        <p>Compare household activities with existing automation routines to identify possible conflicts.</p>
+        <button id="detectBtn">Detect Conflicts</button>
+        <div id="analysisSummary"></div>
+        <div id="conflictResults"></div>
+      </section>
+    </main>
+  </div>
+
+  <div id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
